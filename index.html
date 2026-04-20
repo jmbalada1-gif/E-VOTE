@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrightVote | Public Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="https://alcdn.msauth.net/browser/2.35.0/js/msal-browser.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="auth-wrapper">
+        <div class="hero-card">
+            <h1>Free Online Poll Maker</h1>
+            <p>Create a fully customized online poll in just a few easy steps.</p>
+            
+            <div class="social-login-group">
+                <div id="google_btn_container" style="margin-bottom: 12px; display: flex; justify-content: center;"></div>
+                
+                <button class="btn-social" onclick="microsoftLogin()">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg" alt="Microsoft"> 
+                    Sign Up with Microsoft
+                </button>
+            </div>
+
+            <div class="divider"><span>OR</span></div>
+
+            <input type="text" id="reg-username" placeholder="Enter Username">
+            <button class="btn-primary-lg" onclick="signUpWithEmail()">Sign Up with an email</button>
+            <p class="free-tag">IT'S FREE!</p>
+        </div>
+    </div>
+
+    <div id="app-shell" style="display: none;">
+        <aside class="sidebar">
+            <div class="sidebar-header" onclick="goHome()">
+                <div class="logo">Bright<span>Vote</span></div>
+            </div>
+            <nav class="sidebar-nav">
+                <button class="nav-item active" id="nav-workspace" onclick="showView('workspace')">📁 All Polls</button>
+                <button class="nav-item" onclick="showView('shared')">👥 Shared with me</button>
+                <button class="nav-item" onclick="showView('favorites')">⭐ Favorites</button>
+                <div class="nav-divider"></div>
+                <button class="nav-item" id="nav-templates" onclick="showView('templates')">✨ Templates</button>
+            </nav>
+            <button class="btn-logout" onclick="logout()">Logout</button>
+        </aside>
+
+        <main class="main-content">
+            <header class="content-header">
+                <h2 id="view-title">My Workspace</h2>
+                <button class="btn-create-poll" onclick="showView('templates')">+ CREATE POLL</button>
+            </header>
+            <div class="content-body" id="main-content-area"></div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

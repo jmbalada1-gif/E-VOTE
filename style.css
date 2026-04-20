@@ -1,0 +1,46 @@
+:root { 
+    --primary: #0066ff; 
+    --accent: #ff6100; 
+    --bg: #f4f7f9; 
+    --border: #e1e4e8; 
+}
+
+body { margin: 0; font-family: 'Inter', sans-serif; background: #fff; color: #2c3345; }
+
+/* FIX: Microsoft Icon Scale */
+.btn-social img { width: 18px; height: 18px; object-fit: contain; margin-right: 12px; }
+
+/* Login Screen UI */
+.hero-card { 
+    background: white; padding: 40px; border-radius: 15px; 
+    box-shadow: 0 4px 25px rgba(0,0,0,0.1); max-width: 420px; 
+    margin: 80px auto; text-align: center; 
+}
+
+.btn-social { 
+    width: 100%; display: flex; align-items: center; justify-content: center; 
+    padding: 12px; border: 1px solid var(--border); border-radius: 6px; 
+    background: #fff; margin-bottom: 12px; cursor: pointer; font-weight: 600; 
+    font-size: 0.95rem;
+}
+
+.btn-primary-lg { 
+    width: 100%; background: var(--accent); color: white; border: none; 
+    padding: 14px; border-radius: 8px; font-weight: bold; cursor: pointer; 
+    font-size: 1rem;
+}
+
+.divider { display: flex; align-items: center; margin: 20px 0; color: #888; }
+.divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+.divider span { padding: 0 10px; font-size: 0.8rem; }
+
+.free-tag { margin-top: 15px; font-size: 0.8rem; color: #999; font-weight: bold; }
+
+/* Dashboard UI */
+#app-shell { display: flex; height: 100vh; }
+.sidebar { width: 250px; border-right: 1px solid var(--border); background: #fff; display: flex; flex-direction: column; }
+.logo { font-size: 1.4rem; font-weight: 800; color: var(--primary); cursor: pointer; }
+.logo span { color: #333; }
+.main-content { flex: 1; background: var(--bg); display: flex; flex-direction: column; overflow-y: auto; }
+.content-header { padding: 15px 40px; background: #fff; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+.btn-logout { padding: 20px; color: red; font-weight: bold; border: none; background: none; cursor: pointer; text-align: left; }
